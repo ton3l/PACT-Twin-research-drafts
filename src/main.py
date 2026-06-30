@@ -69,12 +69,10 @@ baseTreinamento = {baseTreinamento}"""
             
             # Exibir as fontes (útil para auditoria na tese)
             print("\n---")
-            print("Metadados das fontes utilizadas:")
+            print("Fontes utilizadas (Linhas Completas do CSV):")
             for i, doc in enumerate(docs):
-                lines = doc.page_content.split('\n')
-                # Tenta pegar apenas as primeiras linhas para não poluir o terminal
-                print(f" -> Registro {i+1} | {lines[0]} | {lines[4] if len(lines) > 4 else ''}")
-                print(lines)
+                print(f"\n[Registro {i+1}]")
+                print(doc.page_content)
                     
         except KeyboardInterrupt:
             print("\nEncerrando...")
